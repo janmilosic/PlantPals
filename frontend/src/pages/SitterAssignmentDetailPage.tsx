@@ -5,36 +5,41 @@ import {
   formatDate,
   formatPeriod,
   getAssignment,
+  getCareLog,
   returnCare,
   startCare,
   STATUS_LABELS,
+  todayIso,
   type Assignment,
+  type AssignmentStatus,
+  type CareLogEntry,
 } from '../api/assignments';
 import { getErrorMessages } from '../api/errors';
 import BackLink from '../components/BackLink';
+import CareLog from '../components/CareLog';
+import CareLogForm from '../components/CareLogForm';
 import ConfirmedNote from '../components/ConfirmedNote';
 import Meta from '../components/Meta';
 import StatusSteps from '../components/StatusSteps';
 
-function todayIso(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
-}
+const CARE_LOG_STATUSES: AssignmentStatus[] = ['v_teku', 'vrnjeno', 'potrjeno'];
 
 export default function SitterAssignmentDetailPage() {
   const { id = '' } = useParams();
 
   const [assignment, setAssignment] = useState<Assignment | null>(null);
+  const [careLog, setCareLog] = useState<CareLogEntry[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [working, setWorking] = useState(false);
 
   useEffect(() => {
-    getAssignment(id)
-      .then(setAssignment)
+    Promise.all([getAssignment(id), getCareLog(id)])
+      .then(([a, log]) => {
+        setAssignment(a);
+        setCareLog(log);
+      })
       .catch((err) => setLoadError(getErrorMessages(err)[0]));
   }, [id]);
 
@@ -127,6 +132,12 @@ export default function SitterAssignmentDetailPage() {
           </button>
         </section>
       )}
+
+      {assignment.status === 'v_teku' && (
+        <CareLogForm assignmentId={id} onAdded={setCareLog} />
+      )}
+
+      {CARE_LOG_STATUSES.includes(assignment.status) && <CareLog entries={careLog} />}
     </>
   );
 }

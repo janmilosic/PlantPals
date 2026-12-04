@@ -11,10 +11,17 @@ import { PlantsService } from '../plants/plants.service';
 import { UsersService } from '../users/users.service';
 import { AssignmentStatus } from './assignment-status.enum';
 import { findTransition, STATUS_LABELS } from './assignment-transitions';
+import {
+  canAddCareLogEntry,
+  isFutureDay,
+  sortCareLog,
+} from './care-log.rules';
+import { CreateCareLogEntryDto } from './dto/care-log.dto';
 import { CreateAssignmentDto } from './dto/create-assignment.dto';
 import {
   CareAssignment,
   CareAssignmentDocument,
+  CareLogEntry,
 } from './schemas/care-assignment.schema';
 
 export interface AssignmentPlant {
@@ -43,6 +50,16 @@ export interface Applicant {
   displayName: string;
   city: string;
 }
+
+export interface PublicCareLogEntry {
+  id: string;
+  date: Date;
+  task: string;
+  notes: string;
+  authorId: string;
+}
+
+type CareLogEntryDocument = CareLogEntry & { _id: Types.ObjectId };
 
 type PopulatedPlant = { _id: Types.ObjectId; name: string };
 type PopulatedUser = {
@@ -133,6 +150,72 @@ export class AssignmentsService {
     const assignment = await this.findParticipantOrThrow(id, userId);
     await assignment.populate(POPULATE_ALL);
     return this.toPublic(assignment, userId);
+  }
+
+  async getCareLog(id: string, userId: string): Promise<PublicCareLogEntry[]> {
+    const assignment = await this.findParticipantOrThrow(id, userId);
+    return this.toPublicCareLog(assignment.careLog);
+  }
+
+  async addCareLogEntry(
+    id: string,
+    userId: string,
+    dto: CreateCareLogEntryDto,
+  ): Promise<PublicCareLogEntry[]> {
+    const existing = await this.findParticipantOrThrow(id, userId);
+    const userObjectId = new Types.ObjectId(userId);
+
+    if (!(existing.sitterId?.equals(userObjectId) ?? false)) {
+      throw new ForbiddenException(
+        'Vnose v dnevnik lahko dodaja samo dodeljeni varuh',
+      );
+    }
+    if (!canAddCareLogEntry(existing.status)) {
+      throw new ConflictException(
+        'Vnosi v dnevnik so mogoči samo, ko je varstvo v teku',
+      );
+    }
+
+    const date = new Date(dto.date);
+    if (isFutureDay(date, new Date())) {
+      throw new BadRequestException('Datum vnosa ne sme biti v prihodnosti');
+    }
+
+    const updated = await this.assignmentModel
+      .findOneAndUpdate(
+        {
+          _id: existing._id,
+          sitterId: userObjectId,
+          status: AssignmentStatus.InProgress,
+        },
+        {
+          $push: {
+            careLog: {
+              date,
+              authorId: userObjectId,
+              task: dto.task,
+              notes: dto.notes ?? '',
+            },
+          },
+        },
+        { new: true },
+      )
+      .exec();
+
+    if (!updated) {
+      throw new ConflictException('Status varstva se je medtem spremenil');
+    }
+    return this.toPublicCareLog(updated.careLog);
+  }
+
+  private toPublicCareLog(entries: CareLogEntry[]): PublicCareLogEntry[] {
+    return sortCareLog(entries as CareLogEntryDocument[]).map((entry) => ({
+      id: entry._id.toString(),
+      date: entry.date,
+      task: entry.task,
+      notes: entry.notes,
+      authorId: entry.authorId.toString(),
+    }));
   }
 
   async startCare(id: string, sitterId: string): Promise<PublicAssignment> {

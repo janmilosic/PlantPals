@@ -39,6 +39,20 @@ export interface Applicant {
   city: string;
 }
 
+export interface CareLogEntry {
+  id: string;
+  date: string;
+  task: string;
+  notes: string;
+  authorId: string;
+}
+
+export interface CareLogEntryInput {
+  date: string;
+  task: string;
+  notes?: string;
+}
+
 export interface CreateAssignmentData {
   startDate: string;
   endDate: string;
@@ -99,6 +113,27 @@ export async function returnCare(id: string): Promise<Assignment> {
 export async function confirmReturn(id: string): Promise<Assignment> {
   const res = await api.post<Assignment>(`/assignments/${id}/confirm`);
   return res.data;
+}
+
+export async function getCareLog(id: string): Promise<CareLogEntry[]> {
+  const res = await api.get<CareLogEntry[]>(`/assignments/${id}/care-log`);
+  return res.data;
+}
+
+export async function addCareLogEntry(
+  id: string,
+  data: CareLogEntryInput,
+): Promise<CareLogEntry[]> {
+  const res = await api.post<CareLogEntry[]>(`/assignments/${id}/care-log`, data);
+  return res.data;
+}
+
+/** Današnji datum (YYYY-MM-DD) po lokalnem času brskalnika. */
+export function todayIso(): string {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
 }
 
 export function formatDateTime(iso: string): string {
