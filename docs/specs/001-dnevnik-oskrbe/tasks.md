@@ -69,7 +69,7 @@ ESLint; napake popravi takoj.
 
 ## Frontend
 
-- [ ] **T9 – API funkcije in tipi**
+- [x] **T9 – API funkcije in tipi**
   - Opis: tipa `CareLogEntry` in `CareLogEntryInput`, funkciji `getCareLog(id)` in
     `addCareLogEntry(id, data)`; `todayIso()` premakni sem iz `SitterAssignmentDetailPage.tsx`
     in ga izvozi.
@@ -78,20 +78,20 @@ ESLint; napake popravi takoj.
   - Kriteriji: 4, 6
   - Končano, ko: `npm run build` v `frontend/` uspe.
 
-- [ ] **T10 – Komponenta `CareLog`**
+- [x] **T10 – Komponenta `CareLog`**
   - Opis: razdelek »Dnevnik oskrbe« (ikona iz `lucide-react`), seznam z datumom
     (`formatDate`), opravilom in opombami; prazno stanje »Zaenkrat ni vnosov«; samo za branje.
   - Datoteke: `frontend/src/components/CareLog.tsx` (nova)
   - Kriteriji: 6, 7, 9
   - Končano, ko: ESLint brez napak.
 
-- [ ] **T11 – Testi `CareLog` (F1–F2)**
+- [x] **T11 – Testi `CareLog` (F1–F2)**
   - Opis: prikaz vnosov v podanem vrstnem redu brez gumbov za urejanje/brisanje; prazno stanje.
   - Datoteke: `frontend/src/components/CareLog.test.tsx` (nova)
   - Kriteriji: 6, 7, 9
   - Končano, ko: `npx vitest run src/components/CareLog.test.tsx` uspe (2 testa).
 
-- [ ] **T12 – Komponenta `CareLogForm`**
+- [x] **T12 – Komponenta `CareLogForm`**
   - Opis: polja datum (`required`, `max` = danes, privzeto danes), opravilo (`required`,
     `maxLength` 100), opombe (`maxLength` 1000); oddaja prek `addCareLogEntry`, ob uspehu
     `onAdded(entries)` in počiščena polja, ob napaki vsa sporočila iz `getErrorMessages(err)`;
@@ -100,28 +100,28 @@ ESLint; napake popravi takoj.
   - Kriteriji: 2, 4, 5
   - Končano, ko: ESLint brez napak, `npm run build` v `frontend/` uspe.
 
-- [ ] **T13 – Varuhova stran `/care/:id`**
+- [x] **T13 – Varuhova stran `/care/:id`**
   - Opis: ob nalaganju `getCareLog` poleg `getAssignment`; `CareLogForm` samo pri `v_teku`
     z `onAdded={setCareLog}`; `CareLog` pri `v_teku`, `vrnjeno`, `potrjeno`.
   - Datoteke: `frontend/src/pages/SitterAssignmentDetailPage.tsx`
   - Kriteriji: 1, 4, 6, 7, 10
   - Končano, ko: `npm run build` v `frontend/` uspe.
 
-- [ ] **T14 – Test varuhove strani (F3)**
+- [x] **T14 – Test varuhove strani (F3)**
   - Opis: `vi.mock('../api/assignments')`, `MemoryRouter` z `:id`; status `v_teku`, oddaja
     obrazca z `fireEvent`, nov vnos se prikaže brez ponovnega klica `getCareLog`.
   - Datoteke: `frontend/src/pages/SitterAssignmentDetailPage.test.tsx` (nova)
   - Kriteriji: 4
   - Končano, ko: `npx vitest run src/pages/SitterAssignmentDetailPage.test.tsx` uspe (1 test).
 
-- [ ] **T15 – Lastnikova stran `/requests/:id`**
+- [x] **T15 – Lastnikova stran `/requests/:id`**
   - Opis: v `load()` dodaj `getCareLog(id)`; `CareLog` pri `v_teku`, `vrnjeno`, `potrjeno`;
     brez obrazca.
   - Datoteke: `frontend/src/pages/AssignmentDetailPage.tsx`
   - Kriteriji: 6, 7, 8, 9
   - Končano, ko: `npm run build` v `frontend/` uspe.
 
-- [ ] **T16 – Test lastnikove strani (F4)**
+- [x] **T16 – Test lastnikove strani (F4)**
   - Opis: `vi.mock('../api/assignments')`, `MemoryRouter`; ob odprtju se pokliče `getCareLog`,
     vnosi so prikazani, obrazca (polje »Opravilo« / gumb za dodajanje) ni.
   - Datoteke: `frontend/src/pages/AssignmentDetailPage.test.tsx` (nova)

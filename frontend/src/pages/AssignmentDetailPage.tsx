@@ -7,21 +7,28 @@ import {
   formatPeriod,
   getApplicants,
   getAssignment,
+  getCareLog,
   STATUS_LABELS,
   type Applicant,
   type Assignment,
+  type AssignmentStatus,
+  type CareLogEntry,
 } from '../api/assignments';
 import { getErrorMessages } from '../api/errors';
 import BackLink from '../components/BackLink';
+import CareLog from '../components/CareLog';
 import ConfirmedNote from '../components/ConfirmedNote';
 import Meta from '../components/Meta';
 import StatusSteps from '../components/StatusSteps';
+
+const CARE_LOG_STATUSES: AssignmentStatus[] = ['v_teku', 'vrnjeno', 'potrjeno'];
 
 export default function AssignmentDetailPage() {
   const { id = '' } = useParams();
 
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [applicants, setApplicants] = useState<Applicant[]>([]);
+  const [careLog, setCareLog] = useState<CareLogEntry[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -30,9 +37,14 @@ export default function AssignmentDetailPage() {
 
   const load = useCallback(async () => {
     try {
-      const [a, list] = await Promise.all([getAssignment(id), getApplicants(id)]);
+      const [a, list, log] = await Promise.all([
+        getAssignment(id),
+        getApplicants(id),
+        getCareLog(id),
+      ]);
       setAssignment(a);
       setApplicants(list);
+      setCareLog(log);
     } catch (err) {
       setLoadError(getErrorMessages(err)[0]);
     }
@@ -130,6 +142,8 @@ export default function AssignmentDetailPage() {
           )}
         </div>
       </section>
+
+      {CARE_LOG_STATUSES.includes(assignment.status) && <CareLog entries={careLog} />}
 
       <section className="card section">
         <h2>Kandidati ({applicants.length})</h2>
