@@ -19,3 +19,9 @@ vite.config.*.timestamp-*
 .vite/
 
 .vscode/
+
+# Claude Code:
+.claude/settings.local.json
+
+# Playwright MCP: posnetki zaslona in snapshoti strani
+.playwright-mcp/
