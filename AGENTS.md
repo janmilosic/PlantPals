@@ -18,6 +18,9 @@ Vsi ukazi se izvajajo v mapi backend/ ali frontend/.
 Baza in API sta v Dockerju: `docker compose up -d` (MongoDB na portu 27017, API na portu 3000).
 Za `npm run start:dev` mora teči vsaj MongoDB: `docker compose up -d mongo`.
 Preverjanje, ali API teče: `curl http://localhost:3000/api/health`.
+
+Pozor: `docker compose up -d` zažene tudi kontejner `api` s **staro** (zgrajeno) kodo na portu 3000.
+Za razvoj in ročni preizkus nove kode ga ustavi (`docker compose stop api`), MongoDB naj teče naprej.
  
 ## Struktura
  
@@ -60,8 +63,9 @@ PlantPals/
 - Jezik kode in komentarjev: **TypeScript**, identifikatorji v angleščini, komentarji in
   sporočila uporabniku (napake, besedila v vmesniku) v **slovenščini**.
 - Slog: enojni narekovaji, podpičja, 2 presledka zamika.
-- Datoteke vedno urejaj z orodji za urejanje (Edit/Write), nikoli z ukazi lupine
-  (`echo >>`, `printf >>`, `sed -i`, `cat >`). Samo tako se sproži hook za ESLint.
+- Vse datoteke (tudi `.md`) vedno urejaj z orodji za urejanje (Edit/Write), nikoli z ukazi
+  lupine (`echo >>`, `printf >>`, `sed -i`, `cat >`) ali skriptami (Python, Node). Samo tako
+  se sproži hook za ESLint in uporabnik vidi vsako spremembo.
 - Backend:
   - Nova funkcionalnost = nov modul ali razširitev obstoječega (controller, service, dto, schemas).
   - Vsaka končna točka je privzeto zaščitena z JWT; vlogo omeji z `@Roles(UserRole.X)`,

@@ -74,5 +74,6 @@ uspešen primer, napačno vlogo ali tujega uporabnika, napačen status, neveljav
 cd backend && npm run lint && npm test && npm run build
 cd ../frontend && npm run lint && npm test && npm run build
 ```
-Ročni preizkus: `docker compose up -d`, nato `curl` z žetonom ali Playwright MCP na
-`http://localhost:5173`. Če kaj pade, popravi in ponovi.
+Ročni preizkus: `docker compose up -d mongo` in `docker compose stop api` (kontejner `api` ima
+staro kodo in zaseda port 3000), nato `npm run start:dev` in `npm run dev`. Preveri s `curl`
+ali Playwright MCP na `http://localhost:5173`. Če kaj pade, popravi in ponovi.
