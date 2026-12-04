@@ -13,6 +13,7 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { UserRole } from '../users/user-role.enum';
 import { AssignmentsService } from './assignments.service';
 import { AssignSitterDto } from './dto/assign-sitter.dto';
+import { CreateCareLogEntryDto } from './dto/care-log.dto';
 import { CreateAssignmentDto } from './dto/create-assignment.dto';
 
 @Controller('assignments')
@@ -86,6 +87,23 @@ export class AssignmentsController {
   @HttpCode(HttpStatus.OK)
   confirm(@CurrentUser() user: AuthUser, @Param('id') id: string) {
     return this.assignmentsService.confirmReturn(id, user.userId);
+  }
+
+  @Get(':id/care-log')
+  @Roles(UserRole.Owner, UserRole.Sitter)
+  getCareLog(@CurrentUser() user: AuthUser, @Param('id') id: string) {
+    return this.assignmentsService.getCareLog(id, user.userId);
+  }
+
+  @Post(':id/care-log')
+  @Roles(UserRole.Sitter)
+  @HttpCode(HttpStatus.CREATED)
+  addCareLogEntry(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Body() dto: CreateCareLogEntryDto,
+  ) {
+    return this.assignmentsService.addCareLogEntry(id, user.userId, dto);
   }
 
   @Get(':id')

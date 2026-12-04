@@ -8,7 +8,7 @@ ESLint; napake popravi takoj.
 
 ## Backend
 
-- [ ] **T1 – Čista pravila dnevnika**
+- [x] **T1 – Čista pravila dnevnika**
   - Opis: dodaj `CARE_LOG_OPEN_STATUSES`, `canAddCareLogEntry(status)`,
     `isFutureDay(date, now)` (koledarski dan v `Europe/Ljubljana`) in `sortCareLog(entries)`
     (stabilno naraščajoče po `date`).
@@ -16,35 +16,35 @@ ESLint; napake popravi takoj.
   - Kriteriji: 1, 2, 6, 10
   - Končano, ko: `npx tsc --noEmit` v `backend/` uspe in ESLint ne javi napak.
 
-- [ ] **T2 – Testi pravil (B1–B3)**
+- [x] **T2 – Testi pravil (B1–B3)**
   - Opis: testi za dovoljen status, datum v prihodnosti (tudi tik po polnoči po slovenskem
     času) in kronološko urejanje.
   - Datoteke: `backend/src/assignments/care-log.rules.spec.ts` (nova)
   - Kriteriji: 1, 2, 6, 10
   - Končano, ko: `npx jest src/assignments/care-log.rules.spec.ts` uspe (3 testi).
 
-- [ ] **T3 – DTO za vnos**
+- [x] **T3 – DTO za vnos**
   - Opis: `CreateCareLogEntryDto` z `date` (obvezen, ISO), `task` (obvezno, trim, ≤ 100) in
     `notes` (neobvezno, trim, ≤ 1000); vsa sporočila v slovenščini.
   - Datoteke: `backend/src/assignments/dto/care-log.dto.ts` (nova)
   - Kriteriji: 2, 5
   - Končano, ko: datoteka se prevede, ESLint brez napak.
 
-- [ ] **T4 – Testi DTO (B4–B6)**
+- [x] **T4 – Testi DTO (B4–B6)**
   - Opis: veljaven vnos (opombe neobvezne); manjkajoč ali neveljaven datum in prazno opravilo;
     predolgo opravilo in opombe. Preveri `error.property` in slovenska sporočila.
   - Datoteke: `backend/src/assignments/dto/care-log.dto.spec.ts` (nova)
   - Kriteriji: 2, 5
   - Končano, ko: `npx jest src/assignments/dto/care-log.dto.spec.ts` uspe (3 testi).
 
-- [ ] **T5 – Service: branje dnevnika**
+- [x] **T5 – Service: branje dnevnika**
   - Opis: tip `PublicCareLogEntry`, pomožna `toPublicCareLog()` (uporabi `sortCareLog`) in
     `getCareLog(id, userId)` prek `findParticipantOrThrow` (tujec ali neveljaven ID → 404).
   - Datoteke: `backend/src/assignments/assignments.service.ts`
   - Kriteriji: 6, 7, 11
   - Končano, ko: `npm run build` v `backend/` uspe.
 
-- [ ] **T6 – Service: dodajanje vnosa**
+- [x] **T6 – Service: dodajanje vnosa**
   - Opis: `addCareLogEntry(id, userId, dto)`: udeleženec (404), dodeljeni varuh (403), status
     `v_teku` prek `canAddCareLogEntry` (409), datum ne v prihodnosti (400), atomaren
     `findOneAndUpdate` z `$push` in `authorId` iz žetona; `null` → 409; vrne cel dnevnik.
@@ -52,7 +52,7 @@ ESLint; napake popravi takoj.
   - Kriteriji: 1, 2, 3, 4, 5, 9, 10, 11
   - Končano, ko: `npm run build` v `backend/` uspe.
 
-- [ ] **T7 – Testi servisa (B7–B14)**
+- [x] **T7 – Testi servisa (B7–B14)**
   - Opis: lažen model po vzoru iz skilla `pisanje-testov`; pokrij uspešen vnos z avtorjem,
     lastnika (403), tujca pri branju in pisanju (404), vrnjeno/potrjeno (409), sočasno
     spremembo statusa (409), datum v prihodnosti (400), kronološko branje in prazen dnevnik.
@@ -60,7 +60,7 @@ ESLint; napake popravi takoj.
   - Kriteriji: 1, 2, 3, 4, 5, 6, 7, 9, 10, 11
   - Končano, ko: `npx jest src/assignments/assignments.service.spec.ts` uspe (8 testov).
 
-- [ ] **T8 – Controller: končni točki**
+- [x] **T8 – Controller: končni točki**
   - Opis: `@Get(':id/care-log')` z `@Roles(Owner, Sitter)` in `@Post(':id/care-log')` z
     `@Roles(Sitter)` in `@HttpCode(HttpStatus.CREATED)`, obe **nad** `@Get(':id')`, brez logike.
   - Datoteke: `backend/src/assignments/assignments.controller.ts`
