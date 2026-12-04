@@ -116,3 +116,30 @@ Celotna projektna dokumentacija je v mapi [`docs/`](docs/):
 - [05 — Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md) — user stories in acceptance criteria
 - [06 — Wireframes](docs/06-wireframes.md) — skice vmesnika.
  
+ ---
+
+## Agentno programiranje
+
+Projekt je pripravljen za delo s agentom **Claude Code**.
+
+### Zagon
+1. Namesti Claude Code: `curl -fsSL https://claude.ai/install.sh | bash`
+2. V korenu repozitorija zaženi `claude` in se prijavi z računom Claude.
+3. Ob prvem zagonu odobri MCP strežnik `playwright` iz `.mcp.json` (preveriš z `/mcp`).
+4. Za ročno preverjanje vmesnika naj teče aplikacija (glej *Lokalni zagon*).
+
+### Datoteke za agenta
+
+| Datoteka | Namen |
+|---|---|
+| `AGENTS.md` | glavna navodila: ukazi, struktura, dokumentacija, konvencije, pravilo »lint in testi pred oddajo«, varnostne omejitve |
+| `CLAUDE.md` | vsebuje samo `@AGENTS.md`, da Claude Code prebere ista navodila |
+| `.claude/settings.json` | dovoljenja (allow/ask/deny): prepoved branja `.env` in ključev, `rm -rf`, `git push --force` ipd. |
+| `.claude/hooks/lint-changed-file.mjs` | hook, ki po vsakem urejanju datoteke `.ts`/`.tsx` zažene ESLint |
+| `.claude/skills/nov-api-endpoint/` | postopek za novo končno točko (DTO, service, controller, frontend API) |
+| `.claude/skills/pisanje-testov/` | pisanje testov po konvencijah projekta (Jest, Vitest) |
+| `.mcp.json` | Playwright MCP za preverjanje vmesnika v brskalniku |
+| `docs/specs/<nnn>-<ime>/` | specifikacijski tok: `spec.md` (zahteve), `plan.md` (tehnični načrt), `tasks.md` (naloge) |
+
+### Specifikacijski tok
+Nova funkcionalnost se razvija po korakih: specifikacija (človek) -> načrt (agent, pregleda človek) -> naloge (agent) -> implementacija s testi (agent) -> pull request (pregleda človek). Primer: [`docs/specs/001-dnevnik-oskrbe/`](docs/specs/001-dnevnik-oskrbe/).
