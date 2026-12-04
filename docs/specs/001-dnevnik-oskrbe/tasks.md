@@ -130,7 +130,7 @@ ESLint; napake popravi takoj.
 
 ## Preverjanje
 
-- [ ] **T17 – Končno preverjanje**
+- [x] **T17 – Končno preverjanje**
   - Opis:
     1. V `backend/` in `frontend/`: `npm run lint && npm test && npm run build` – vse mora
        uspeti (skupaj 18 novih testov, obstoječi testi ostanejo zeleni).
