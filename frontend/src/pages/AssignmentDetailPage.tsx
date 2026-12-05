@@ -1,8 +1,9 @@
-import { CalendarDays, Check, MapPin, Sprout, UserRound } from 'lucide-react';
+import { CalendarDays, Check, MapPin, Sprout, UserRound, XCircle } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   assignSitter,
+  cancelAssignment,
   confirmReturn,
   formatPeriod,
   getApplicants,
@@ -22,6 +23,8 @@ import Meta from '../components/Meta';
 import StatusSteps from '../components/StatusSteps';
 
 const CARE_LOG_STATUSES: AssignmentStatus[] = ['v_teku', 'vrnjeno', 'potrjeno'];
+// Samo za prikaz gumba; o dovoljenosti preklica odloča strežnik.
+const CANCELLABLE_STATUSES: AssignmentStatus[] = ['zahtevano', 'sprejeto'];
 
 export default function AssignmentDetailPage() {
   const { id = '' } = useParams();
@@ -34,6 +37,7 @@ export default function AssignmentDetailPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [assigningId, setAssigningId] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -83,6 +87,27 @@ export default function AssignmentDetailPage() {
     }
   }
 
+  async function handleCancel() {
+    if (
+      !window.confirm(
+        'Ali res želite preklicati to varstvo? Dejanja ni mogoče razveljaviti.',
+      )
+    ) {
+      return;
+    }
+    setCancelling(true);
+    setActionError(null);
+    setMessage(null);
+    try {
+      setAssignment(await cancelAssignment(id));
+    } catch (err) {
+      setActionError(getErrorMessages(err)[0]);
+      await load();
+    } finally {
+      setCancelling(false);
+    }
+  }
+
   if (loadError) {
     return (
       <>
@@ -124,6 +149,21 @@ export default function AssignmentDetailPage() {
             disabled={confirming}
           >
             {confirming ? 'Potrjujem ...' : 'Potrdi vrnitev'}
+          </button>
+        </section>
+      )}
+
+      {CANCELLABLE_STATUSES.includes(assignment.status) && (
+        <section className="card section add-role-card">
+          <span>Če varstva ne potrebujete več, ga lahko prekličete, dokler se ne začne.</span>
+          <button
+            type="button"
+            className="btn-secondary btn-danger btn-inline with-icon"
+            onClick={handleCancel}
+            disabled={cancelling}
+          >
+            <XCircle size={16} strokeWidth={2} aria-hidden />
+            {cancelling ? 'Preklicujem ...' : 'Prekliči varstvo'}
           </button>
         </section>
       )}

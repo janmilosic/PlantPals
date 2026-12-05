@@ -185,3 +185,103 @@ describe('Dnevnik oskrbe – service', () => {
     ).toEqual([]);
   });
 });
+
+function makeFullAssignment(status: AssignmentStatus) {
+  const _id = new Types.ObjectId();
+  return {
+    _id,
+    id: _id.toString(),
+    ownerId,
+    sitterId,
+    status,
+    city: 'Ljubljana',
+    startDate: new Date('2026-12-10'),
+    endDate: new Date('2026-12-20'),
+    plantIds: [] as unknown[],
+    applicants: [sitterId],
+    careLog: [],
+    returnConfirmedAt: null,
+    createdAt: new Date('2026-12-01'),
+  };
+}
+
+type FullAssignment = ReturnType<typeof makeFullAssignment>;
+
+/**
+ * Lažen model za prehode: findOne vrne varstvo samo udeležencu, findOneAndUpdate
+ * podpira verigo .populate().exec() (kot v transition() in apply()), findById vrne varstvo.
+ */
+function setupCancel(
+  assignment: FullAssignment,
+  updated: FullAssignment | null = assignment,
+) {
+  const model = {
+    findOne: jest.fn((filter: { $or: { ownerId?: Types.ObjectId }[] }) => {
+      const user = filter.$or[0].ownerId!;
+      const isParticipant =
+        assignment.ownerId.equals(user) || assignment.sitterId.equals(user);
+      return { exec: async () => (isParticipant ? assignment : null) };
+    }),
+    findOneAndUpdate: jest.fn((..._args: unknown[]) => ({
+      populate: () => ({ exec: async () => updated }),
+    })),
+    findById: jest.fn(() => ({ exec: async () => assignment })),
+  };
+  const service = new AssignmentsService(model as never, {} as never, {} as never);
+  return { model, service };
+}
+
+describe('Preklic varstva – service', () => {
+  it('lastnik prekliče sprejeto varstvo, status se spremeni v preklicano', async () => {
+    const assignment = makeFullAssignment(AssignmentStatus.Accepted);
+    const updated = { ...assignment, status: AssignmentStatus.Cancelled };
+    const { model, service } = setupCancel(assignment, updated);
+
+    const result = await service.cancel(assignment.id, ownerId.toString());
+
+    expect(model.findOneAndUpdate).toHaveBeenCalledWith(
+      { _id: assignment._id, status: AssignmentStatus.Accepted },
+      { $set: { status: AssignmentStatus.Cancelled } },
+      { new: true },
+    );
+    expect(result.status).toBe(AssignmentStatus.Cancelled);
+  });
+
+  it('preklic varstva v teku se zavrne s slovenskim sporočilom in ne spremeni statusa', async () => {
+    const assignment = makeFullAssignment(AssignmentStatus.InProgress);
+    const { model, service } = setupCancel(assignment);
+
+    await expect(service.cancel(assignment.id, ownerId.toString())).rejects.toThrow(
+      new ConflictException('Prehod iz »v teku« v »preklicano« ni dovoljen'),
+    );
+    expect(model.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('dodeljeni varuh ne more preklicati varstva, tuj uporabnik dobi 404', async () => {
+    const assignment = makeFullAssignment(AssignmentStatus.Accepted);
+    const { model, service } = setupCancel(assignment);
+
+    await expect(service.cancel(assignment.id, sitterId.toString())).rejects.toThrow(
+      ForbiddenException,
+    );
+    await expect(
+      service.cancel(assignment.id, new Types.ObjectId().toString()),
+    ).rejects.toThrow(NotFoundException);
+    expect(model.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('na preklicano zahtevo se varuh ne more javiti', async () => {
+    const assignment = makeFullAssignment(AssignmentStatus.Cancelled);
+    assignment.applicants = [];
+    const { model, service } = setupCancel(assignment, null);
+
+    await expect(
+      service.apply(assignment.id, new Types.ObjectId().toString()),
+    ).rejects.toThrow(new ConflictException('Zahteva ni več odprta za javljanje'));
+    expect(model.findOneAndUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ status: AssignmentStatus.Requested }),
+      expect.anything(),
+      expect.anything(),
+    );
+  });
+});

@@ -89,6 +89,13 @@ export class AssignmentsController {
     return this.assignmentsService.confirmReturn(id, user.userId);
   }
 
+  @Post(':id/cancel')
+  @Roles(UserRole.Owner)
+  @HttpCode(HttpStatus.OK)
+  cancel(@CurrentUser() user: AuthUser, @Param('id') id: string) {
+    return this.assignmentsService.cancel(id, user.userId);
+  }
+
   @Get(':id/care-log')
   @Roles(UserRole.Owner, UserRole.Sitter)
   getCareLog(@CurrentUser() user: AuthUser, @Param('id') id: string) {
