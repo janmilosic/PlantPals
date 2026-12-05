@@ -18,4 +18,23 @@ describe('Prehodi statusov varstva', () => {
     const rule = findTransition(AssignmentStatus.Confirmed, AssignmentStatus.InProgress);
     expect(rule).toBeUndefined();
   });
+
+  // US-14: preklic zahteve ali varstva
+  it('lastnik lahko prekliče zahtevo v statusu zahtevano ali sprejeto', () => {
+    for (const from of [AssignmentStatus.Requested, AssignmentStatus.Accepted]) {
+      const rule = findTransition(from, AssignmentStatus.Cancelled);
+      expect(rule?.actor).toBe('owner');
+    }
+  });
+
+  it('varstva v teku, vrnjenega, potrjenega ali že preklicanega ni mogoče preklicati', () => {
+    for (const from of [
+      AssignmentStatus.InProgress,
+      AssignmentStatus.Returned,
+      AssignmentStatus.Confirmed,
+      AssignmentStatus.Cancelled,
+    ]) {
+      expect(findTransition(from, AssignmentStatus.Cancelled)).toBeUndefined();
+    }
+  });
 });

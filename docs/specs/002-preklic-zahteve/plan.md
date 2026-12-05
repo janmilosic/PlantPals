@@ -159,6 +159,17 @@ Po preizkusu ustavimo razvojna strežnika, kontejnerja `api` ne zaganjamo znova.
 
 ## 7. Tveganja in odločitve
 
+**Potrjene odločitve (uporabnik):**
+- Potrditev preklica z **`window.confirm`** (brez lastnega modalnega dialoga).
+- Pri nedovoljenem statusu ostane **splošno sporočilo prehoda** iz `transition()`
+  (»Prehod iz »…« v »preklicano« ni dovoljen«).
+- **Vrstni red preverjanj** v `transition()` ostane: najprej pravilo (409), nato akter (403).
+- **»Pred začetkom« pomeni po statusu** (`zahtevano`, `sprejeto`); `startDate` ne preverjamo.
+- **Varuh vidi preklicano varstvo** v »Moja varstva« s statusom »Preklicano«; kandidati in
+  `sitterId` ostanejo shranjeni.
+
+**Tveganja:**
+
 1. **Uporaba `transition()` namesto nove logike.** Vrstni red preverjanj v `transition` je
    najprej pravilo (409), nato akter (403). Posledica: udeleženec, ki ni lastnik, pri varstvu
    v teku dobi 409 namesto 403. Čisti varuh tja sploh ne pride (`RolesGuard` → 403), zato to

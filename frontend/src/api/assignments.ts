@@ -115,6 +115,11 @@ export async function confirmReturn(id: string): Promise<Assignment> {
   return res.data;
 }
 
+export async function cancelAssignment(id: string): Promise<Assignment> {
+  const res = await api.post<Assignment>(`/assignments/${id}/cancel`);
+  return res.data;
+}
+
 export async function getCareLog(id: string): Promise<CareLogEntry[]> {
   const res = await api.get<CareLogEntry[]>(`/assignments/${id}/care-log`);
   return res.data;

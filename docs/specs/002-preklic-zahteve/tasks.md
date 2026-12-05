@@ -8,7 +8,7 @@ spreminjaj in ne podvajaj. Po vsakem urejanju `.ts`/`.tsx` hook zažene ESLint; 
 
 ## Backend
 
-- [ ] **T1 – Testi pravil preklica (B1–B2)**
+- [x] **T1 – Testi pravil preklica (B1–B2)**
   - Opis: v obstoječi `describe('Prehodi statusov varstva')` dodaj dva testa: `findTransition`
     iz `zahtevano` in `sprejeto` v `preklicano` vrne akterja `owner`; iz `v_teku`, `vrnjeno`,
     `potrjeno` in `preklicano` vrne `undefined`.
@@ -16,14 +16,14 @@ spreminjaj in ne podvajaj. Po vsakem urejanju `.ts`/`.tsx` hook zažene ESLint; 
   - Kriteriji: 1, 2, 6
   - Končano, ko: `npx jest src/assignments/assignment-transitions.spec.ts` uspe (5 testov).
 
-- [ ] **T2 – Service: metoda `cancel`**
+- [x] **T2 – Service: metoda `cancel`**
   - Opis: `cancel(id, ownerId)` kot en klic `this.transition(id, ownerId, AssignmentStatus.Cancelled)`,
     ob `startCare`/`returnCare`/`confirmReturn`. Brez dodatne logike.
   - Datoteke: `backend/src/assignments/assignments.service.ts`
   - Kriteriji: 1, 2, 6, 7
   - Končano, ko: `npm run build` v `backend/` uspe.
 
-- [ ] **T3 – Testi servisa (B3–B6)**
+- [x] **T3 – Testi servisa (B3–B6)**
   - Opis: nov `describe('Preklic varstva – service')` z lastno pomožno `setupCancel()` (lažen
     dokument z vsemi polji za `toPublic`; `findOneAndUpdate` → `{ populate: () => ({ exec }) }`;
     `findById` → `{ exec }`). Pokrij: uspešen preklic `sprejeto` (pogoj `{ _id, status }` in
@@ -34,7 +34,7 @@ spreminjaj in ne podvajaj. Po vsakem urejanju `.ts`/`.tsx` hook zažene ESLint; 
   - Kriteriji: 1, 2, 5, 6, 7
   - Končano, ko: `npx jest src/assignments/assignments.service.spec.ts` uspe (8 obstoječih + 4 nove).
 
-- [ ] **T4 – Controller: končna točka**
+- [x] **T4 – Controller: končna točka**
   - Opis: `@Post(':id/cancel')` z `@Roles(UserRole.Owner)` in `@HttpCode(HttpStatus.OK)` pod
     `confirm`, **nad** `@Get(':id')`; samo pokliče `assignmentsService.cancel(id, user.userId)`.
   - Datoteke: `backend/src/assignments/assignments.controller.ts`
@@ -43,13 +43,13 @@ spreminjaj in ne podvajaj. Po vsakem urejanju `.ts`/`.tsx` hook zažene ESLint; 
 
 ## Frontend
 
-- [ ] **T5 – API funkcija**
+- [x] **T5 – API funkcija**
   - Opis: `cancelAssignment(id): Promise<Assignment>` → `POST /assignments/${id}/cancel`.
   - Datoteke: `frontend/src/api/assignments.ts`
   - Kriteriji: 2, 4
   - Končano, ko: `npm run build` v `frontend/` uspe.
 
-- [ ] **T6 – Gumb za preklic na `/requests/:id`**
+- [x] **T6 – Gumb za preklic na `/requests/:id`**
   - Opis: `CANCELLABLE_STATUSES = ['zahtevano', 'sprejeto']`; razdelek z gumbom »Prekliči
     varstvo« (ikona `XCircle`, `btn-secondary btn-danger`) samo v teh statusih. `handleCancel()`
     po vzoru `handleConfirm()`: `window.confirm(...)` → ob zavrnitvi nič; sicer
@@ -59,7 +59,7 @@ spreminjaj in ne podvajaj. Po vsakem urejanju `.ts`/`.tsx` hook zažene ESLint; 
   - Kriteriji: 3, 4, 6
   - Končano, ko: ESLint brez napak, `npm run build` v `frontend/` uspe.
 
-- [ ] **T7 – Testi strani (F1–F2)**
+- [x] **T7 – Testi strani (F1–F2)**
   - Opis: v `vi.mock('../api/assignments')` dodaj `cancelAssignment: vi.fn()`. F1: status
     `zahtevano`, `vi.spyOn(window, 'confirm')` najprej `false` (API ni poklican), nato `true` →
     `cancelAssignment('a1')` poklican, prikazana značka »Preklicano«, gumba »Prekliči varstvo« ni.

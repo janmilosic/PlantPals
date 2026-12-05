@@ -240,6 +240,10 @@ export class AssignmentsService {
     });
   }
 
+  async cancel(id: string, ownerId: string): Promise<PublicAssignment> {
+    return this.transition(id, ownerId, AssignmentStatus.Cancelled);
+  }
+
   private async transition(
     id: string,
     userId: string,
