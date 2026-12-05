@@ -70,7 +70,7 @@ spreminjaj in ne podvajaj. Po vsakem urejanju `.ts`/`.tsx` hook zažene ESLint; 
 
 ## Preverjanje
 
-- [ ] **T8 – Končno preverjanje**
+- [x] **T8 – Končno preverjanje**
   - Opis:
     1. V `backend/` in `frontend/`: `npm run lint && npm test && npm run build` – vse mora uspeti
        (8 novih testov, obstoječi ostanejo zeleni).

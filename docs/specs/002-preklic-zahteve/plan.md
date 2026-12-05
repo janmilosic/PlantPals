@@ -157,6 +157,27 @@ Potek:
 
 Po preizkusu ustavimo razvojna strežnika, kontejnerja `api` ne zaganjamo znova.
 
+### Rezultat preizkusa (5. 12. 2026)
+
+Vsi koraki uspešni, popravki kode niso bili potrebni. Testni podatki (rastlina, zahtevi A in B,
+javljanje in dodelitev pri B) so bili pripravljeni prek API-ja v brskalniku, preklic pa prek vmesnika.
+
+| Korak | Rezultat |
+|---|---|
+| 0 – priprava | `/api/health` ok, `POST /cancel` brez žetona → 401 |
+| 2 – varuh vidi A med odprtimi | da (`/requests`, »Zahteve drugih lastnikov«) |
+| 3 – zavrnjen dialog | status ostane `zahtevano` (tudi v bazi) |
+| 4 – potrjen preklic A | takoj »Preklicano«, gumb izgine, brez osvežitve |
+| 5 – A po preklicu | ni med odprtimi; `apply` → 409 »Zahteva ni več odprta za javljanje« |
+| 6 – B (`sprejeto`) | varuhov preklic → 403 (`RolesGuard`, »Nimate pravic za to dejanje«); lastnikov preklic prek vmesnika uspe |
+| 7 – ponoven preklic A | 409 »Prehod iz »preklicano« v »preklicano« ni dovoljen«; neznan ID → 404 |
+| 8 – potrjeno varstvo | gumba za preklic ni |
+| 9 – konzola | samo pričakovane napake omrežja (401 `/auth/me` pred prijavo, `favicon.ico`, namerno zavrnjene zahteve); brez napak JS |
+| odločitev 5 | varuh vidi B v `/assignments/sitting` s statusom `preklicano` |
+
+Opažanje (ni napaka): po preklicu sta na strani skoraj enaki besedili – sporočilo
+»Varstvo je preklicano.« in oznaka `StatusSteps` »Varstvo je preklicano«.
+
 ## 7. Tveganja in odločitve
 
 **Potrjene odločitve (uporabnik):**
