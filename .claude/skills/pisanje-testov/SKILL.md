@@ -13,6 +13,10 @@ description: Pisanje enotskih testov po konvencijah PlantPals, Jest za backend (
 - En test preverja eno obnašanje. Brez `it.skip`, `it.only` in praznih testov.
 - Brez prave baze in omrežja: testiraj čiste funkcije ali uporabi lažne (mock) objekte.
 - Vsak kriterij sprejemljivosti iz zgodbe naj ima vsaj en test.
+- Število testov naj bo sorazmerno z velikostjo funkcionalnosti: za majhno spremembo
+  (ena končna točka in gumb) okoli 5–10 testov, en test na kriterij in robni primer, ne na vsako vrstico.
+- Test mora pasti, če koda ne deluje pravilno. Lažni model naj ne vrača rezultata, ki test
+  naredi trivialen; preveri tudi, **s čim** je bil model poklican (`toHaveBeenCalledWith`).
 
 ## Backend (Jest)
 Uvoz vedno izrecno:
@@ -44,8 +48,10 @@ in, kjer je pomembno, s čim je bil model poklican (`toHaveBeenCalledWith`).
 
 ## Frontend (Vitest + Testing Library)
 ```ts
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+
+afterEach(cleanup); // Vitest v tem projektu nima globals, zato strani ne počisti sam
 ```
 - **Funkcije** (npr. `src/auth/homePath.ts`, `src/api/errors.ts`): kliči in primerjaj rezultat.
 - **Komponente**: `render(<Komponenta ... />)`, nato `screen.getByText(...)` ali
@@ -55,6 +61,8 @@ import { render, screen } from '@testing-library/react';
 - Komponenta z `Link`/`useNavigate` mora biti ovita v `MemoryRouter`.
 - Preverjaj, kar vidi uporabnik (besedilo, gumbi, sporočilo za prazen seznam),
   ne notranjega stanja komponente.
+  - Pri potrditvenih dialogih uporabi `vi.spyOn(window, 'confirm').mockReturnValue(true | false)`
+  in preveri obe poti (potrjeno in zavrnjeno).
 
 ## Zagon
 ```bash

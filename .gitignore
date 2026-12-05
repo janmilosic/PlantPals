@@ -25,3 +25,6 @@ vite.config.*.timestamp-*
 
 # Playwright MCP: posnetki zaslona in snapshoti strani
 .playwright-mcp/
+
+# macOS
+.DS_Store
