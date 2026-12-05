@@ -80,7 +80,8 @@ export async function cancelAssignment(id: string): Promise<Assignment> {
 - Stanje `cancelling` in funkcija `handleCancel()` po vzoru `handleConfirm()`:
   1. `window.confirm('Ali res želite preklicati to varstvo? Dejanja ni mogoče razveljaviti.')`;
      ob »Prekliči« v dialogu se ne zgodi nič,
-  2. `setAssignment(await cancelAssignment(id))` in sporočilo »Varstvo je preklicano.«,
+  2. `setAssignment(await cancelAssignment(id))` (brez dodatnega sporočila – zadošča oznaka
+     `StatusSteps`),
   3. ob napaki `getErrorMessages(err)[0]` v `actionError` in `load()` (osvežitev statusa).
 - Razdelek `card section add-role-card` z razlago in gumbom `btn-secondary btn-danger` z ikono
   `XCircle` iz `lucide-react`, besedilo »Prekliči varstvo« / »Preklicujem ...«; prikazan samo
@@ -175,8 +176,9 @@ javljanje in dodelitev pri B) so bili pripravljeni prek API-ja v brskalniku, pre
 | 9 – konzola | samo pričakovane napake omrežja (401 `/auth/me` pred prijavo, `favicon.ico`, namerno zavrnjene zahteve); brez napak JS |
 | odločitev 5 | varuh vidi B v `/assignments/sitting` s statusom `preklicano` |
 
-Opažanje (ni napaka): po preklicu sta na strani skoraj enaki besedili – sporočilo
-»Varstvo je preklicano.« in oznaka `StatusSteps` »Varstvo je preklicano«.
+Opažanje: po preklicu sta bili na strani skoraj enaki besedili – sporočilo
+»Varstvo je preklicano.« in oznaka `StatusSteps` »Varstvo je preklicano«. Po odločitvi
+uporabnika je sporočilo odstranjeno, ostane samo oznaka `StatusSteps`.
 
 ## 7. Tveganja in odločitve
 

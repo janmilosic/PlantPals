@@ -53,7 +53,7 @@ spreminjaj in ne podvajaj. Po vsakem urejanju `.ts`/`.tsx` hook zažene ESLint; 
   - Opis: `CANCELLABLE_STATUSES = ['zahtevano', 'sprejeto']`; razdelek z gumbom »Prekliči
     varstvo« (ikona `XCircle`, `btn-secondary btn-danger`) samo v teh statusih. `handleCancel()`
     po vzoru `handleConfirm()`: `window.confirm(...)` → ob zavrnitvi nič; sicer
-    `setAssignment(await cancelAssignment(id))` in sporočilo »Varstvo je preklicano.«; ob napaki
+    `setAssignment(await cancelAssignment(id))` (brez dodatnega sporočila); ob napaki
     `getErrorMessages(err)[0]` in `load()`. Gumb onemogočen med klicem (»Preklicujem ...«).
   - Datoteke: `frontend/src/pages/AssignmentDetailPage.tsx`
   - Kriteriji: 3, 4, 6

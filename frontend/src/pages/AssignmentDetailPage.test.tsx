@@ -91,6 +91,7 @@ describe('Lastnikova stran varstva', () => {
     fireEvent.click(button);
 
     expect(await screen.findByText('Varstvo je preklicano')).toBeTruthy();
+    expect(screen.queryByText('Varstvo je preklicano.')).toBeNull();
     expect(api.cancelAssignment).toHaveBeenCalledWith('a1');
     expect(screen.getByText('Preklicano', { selector: '.status-badge' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Prekliči varstvo/ })).toBeNull();

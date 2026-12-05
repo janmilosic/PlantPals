@@ -100,7 +100,6 @@ export default function AssignmentDetailPage() {
     setMessage(null);
     try {
       setAssignment(await cancelAssignment(id));
-      setMessage('Varstvo je preklicano.');
     } catch (err) {
       setActionError(getErrorMessages(err)[0]);
       await load();
