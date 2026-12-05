@@ -25,7 +25,7 @@ Lastnik vidi varstvo na `/requests/:id`.
 4. Po preklicu stran takoj prikaže status »preklicano«, gumb za preklic pa izgine.
 5. Preklicana zahteva se varuhom ne prikazuje več med odprtimi zahtevami in nanjo se ni
    mogoče javiti.
-6. Varstva v statusu v teku, vrnjeno**, potrjeno ali preklicano ni mogoče preklicati;
+6. Varstva v statusu v teku, vrnjeno, potrjeno ali preklicano ni mogoče preklicati;
    sistem zahtevo zavrne s sporočilom v slovenščini, gumba za preklic v teh statusih ni.
 7. Preklic lahko izvede samo lastnik tega varstva; varuh dobi HTTP 403, tuj uporabnik 404.
 
