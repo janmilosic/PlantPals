@@ -15,7 +15,8 @@
       "Bash(git commit *)",
       "Bash(docker compose ps*)",
       "Bash(curl http://localhost:*)",
-      "mcp__playwright"
+      "mcp__playwright",
+      "mcp__plantpals__list_plants"
     ],
     "ask": [
       "Bash(git push *)",

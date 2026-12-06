@@ -43,6 +43,7 @@ PlantPals/
 │       ├── pages/                strani (ena komponenta na stran), poti v App.tsx
 │       ├── components/           ponovno uporabljive komponente
 │       └── auth/                 AuthContext, zaščita poti po vlogah
+├── mcp-server/                   MCP strežnik za uporabo aplikacije prek API-ja (glej mcp-server/README.md)
 ├── docs/                         dokumentacija projekta (glej spodaj)
 └── .github/
     └── workflows/
@@ -125,6 +126,8 @@ Po vsakem urejanju datoteke `.ts`/`.tsx` hook samodejno zažene ESLint na tej da
   Testne uporabnike ustvari prek strani Registracija (npr. `lastnik.test@plantpals.si` in
   `varuh.test@plantpals.si`, geslo `Test12345!`); gesel iz `.env` ne uporabljaj.
   Če uporabnik že obstaja, se samo prijavi. Po registraciji se je treba prijaviti posebej.
+- **PlantPals MCP** (`mcp-server/`, strežnik `plantpals`): uporaba aplikacije prek API-ja kot
+  ločen uporabnik agent (rastline, zahteve za varstvo). Poverilnice so v okoljskih spremenljivkah.
 - **Skills** v `.claude/skills/`: `nov-api-endpoint` (dodajanje končne točke v NestJS),
   `pisanje-testov` (testi po konvencijah projekta). Uporabi ju ko delaš na določeni funkcionalnosti.
  

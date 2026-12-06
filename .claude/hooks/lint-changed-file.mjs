@@ -16,9 +16,9 @@ if (!filePath || !/\.(ts|tsx|js|jsx|mjs)$/.test(filePath)) process.exit(0);
 const absolute = path.resolve(projectDir, filePath);
 const relative = path.relative(projectDir, absolute);
 
-// ESLint teče v paketu, kjer je datoteka (backend/ ali frontend/), ker ima vsak svojo konfiguracijo
+// ESLint teče v paketu, kjer je datoteka (backend/, frontend/ ali mcp-server/), ker ima vsak svojo konfiguracijo
 const pkg = relative.split(path.sep)[0];
-if (pkg !== 'backend' && pkg !== 'frontend') process.exit(0);
+if (!['backend', 'frontend', 'mcp-server'].includes(pkg)) process.exit(0);
 const pkgDir = path.join(projectDir, pkg);
 
 try {
