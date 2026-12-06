@@ -2,7 +2,16 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+      "args": ["-y", "@playwright/mcp@0.0.86"]
+    },
+    "plantpals": {
+      "command": "node",
+      "args": ["mcp-server/dist/index.js"],
+      "env": {
+        "PLANTPALS_API_URL": "${PLANTPALS_API_URL:-http://localhost:3000/api}",
+        "PLANTPALS_AGENT_EMAIL": "${PLANTPALS_AGENT_EMAIL}",
+        "PLANTPALS_AGENT_PASSWORD": "${PLANTPALS_AGENT_PASSWORD}"
+      }
     }
   }
 }
